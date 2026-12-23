@@ -1,0 +1,140 @@
+{
+  "schema": "clio-vocabulary-v1",
+  "version": "example-1",
+  "tags": [
+    {
+      "tag": "outdoor",
+      "groups": [
+        "setting"
+      ],
+      "aliases": [
+        "屋外"
+      ]
+    },
+    {
+      "tag": "harbor",
+      "groups": [
+        "place"
+      ],
+      "aliases": [
+        "port",
+        "pier",
+        "港"
+      ]
+    },
+    {
+      "tag": "day",
+      "groups": [
+        "time"
+      ],
+      "aliases": [
+        "昼"
+      ]
+    },
+    {
+      "tag": "night",
+      "groups": [
+        "time"
+      ],
+      "aliases": [
+        "夜"
+      ]
+    },
+    {
+      "tag": "dawn",
+      "groups": [
+        "time"
+      ],
+      "aliases": [
+        "夜明け"
+      ]
+    },
+    {
+      "tag": "rain",
+      "groups": [
+        "weather"
+      ],
+      "aliases": [
+        "雨"
+      ]
+    },
+    {
+      "tag": "quiet",
+      "groups": [
+        "mood"
+      ],
+      "aliases": [
+        "calm",
+        "静か"
+      ]
+    },
+    {
+      "tag": "lively",
+      "groups": [
+        "mood"
+      ],
+      "aliases": [
+        "bright",
+        "にぎやか"
+      ]
+    },
+    {
+      "tag": "cool",
+      "groups": [
+        "light_tone"
+      ]
+    },
+    {
+      "tag": "warm",
+      "groups": [
+        "light_tone"
+      ]
+    },
+    {
+      "tag": "waves",
+      "groups": [
+        "sound_source"
+      ],
+      "aliases": [
+        "波"
+      ]
+    },
+    {
+      "tag": "crane",
+      "groups": [
+        "subject",
+        "sound_source"
+      ],
+      "aliases": [
+        "クレーン"
+      ]
+    },
+    {
+      "tag": "ferry",
+      "groups": [
+        "subject",
+        "sound_source"
+      ],
+      "aliases": [
+        "連絡船"
+      ]
+    },
+    {
+      "tag": "horn",
+      "groups": [
+        "sound_source"
+      ],
+      "aliases": [
+        "汽笛"
+      ]
+    },
+    {
+      "tag": "loop",
+      "groups": []
+    },
+    {
+      "tag": "oneshot",
+      "groups": []
+    }
+  ]
+}

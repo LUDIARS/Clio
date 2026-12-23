@@ -1,0 +1,32 @@
+{
+  "schema": "clio-asset-request-v1",
+  "id": "harbor-night/ambience",
+  "kind": "sound.ambience",
+  "intent": "夜の港の環境音。静かな波",
+  "tags": {
+    "must": [
+      "harbor"
+    ],
+    "want": [
+      "quiet",
+      "night",
+      "waves"
+    ]
+  },
+  "constraints": {
+    "loop": true,
+    "min_seconds": 20,
+    "license": [
+      "owned",
+      "cc0"
+    ]
+  },
+  "bind": {
+    "channel": "sound",
+    "key": "ambience.bed"
+  },
+  "evidence": [
+    "shots/001840.png"
+  ],
+  "origin": "human"
+}

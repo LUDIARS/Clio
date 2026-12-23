@@ -1,0 +1,21 @@
+{
+  "schema": "clio-asset-request-v1",
+  "id": "harbor-night/music",
+  "kind": "sound.music",
+  "intent": "夜の港の静かな曲",
+  "tags": {
+    "must": [],
+    "want": [
+      "quiet",
+      "harbor"
+    ]
+  },
+  "constraints": {
+    "loop": true
+  },
+  "bind": {
+    "channel": "sound",
+    "key": "sound.music.state"
+  },
+  "origin": "human"
+}

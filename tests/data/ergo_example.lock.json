@@ -1,0 +1,15 @@
+{
+  "schema": "ergo-situation-assets-lock-v1",
+  "entries": [
+    {"asset": "asset:harbor-day/ambience", "kind": "sound.ambience", "state": "resolved",
+     "file": "audio/harbor_day_loop.bin", "tags": ["harbor", "day"], "by": "human"},
+    {"asset": "asset:harbor-night/ambience", "kind": "sound.ambience", "state": "resolved",
+     "file": "audio/harbor_night_loop.bin", "tags": ["harbor", "night"], "by": "human"},
+    {"asset": "asset:harbor-night/look", "kind": "look.preset", "state": "resolved",
+     "file": "look/night_teal.lut.txt", "tags": ["night"], "by": "human"},
+    {"asset": "asset:rain/loop", "kind": "sound.ambience", "state": "resolved",
+     "file": "audio/rain_loop.bin", "tags": ["rain"], "by": "human"},
+    {"asset": "asset:ferry/horn", "kind": "sound.se", "state": "resolved",
+     "file": "audio/ferry_horn.bin", "tags": ["ferry"], "by": "human"}
+  ]
+}

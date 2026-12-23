@@ -1,0 +1,22 @@
+{
+  "schema": "clio-tag-batch-v1",
+  "by": "vlm",
+  "items": [
+    {
+      "id": "look:look/night_teal.look",
+      "tags": [
+        "night",
+        "cool",
+        "quiet"
+      ]
+    },
+    {
+      "id": "look:look/day_warm.look",
+      "tags": [
+        "day",
+        "warm",
+        "lively"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "type": "bus",
+  "guid": "c1100000-0000-4000-8000-000000000004",
+  "name": "Ambience",
+  "bank": "Harbor",
+  "parent": "Master"
+}

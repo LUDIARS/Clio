@@ -1,0 +1,27 @@
+{
+  "schema": "clio-asset-request-v1",
+  "id": "harbor-night/crane",
+  "kind": "sound.sfx",
+  "intent": "遠くで動くクレーンのきしみ",
+  "tags": {
+    "must": [
+      "crane"
+    ],
+    "want": [
+      "night"
+    ]
+  },
+  "constraints": {
+    "loop": false,
+    "max_seconds": 6
+  },
+  "bind": {
+    "channel": "sound",
+    "key": "event"
+  },
+  "evidence": [
+    "shots/001840.png",
+    "shots/001902.png"
+  ],
+  "origin": "human"
+}

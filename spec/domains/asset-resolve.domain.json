@@ -1,0 +1,14 @@
+{
+  "name": "asset-resolve",
+  "description": "【AI 案・人の承認前】抽象アセットを台帳の実物に結び付ける。取得範囲、嗜好の口、採点と 3 つの状態、対応表、不足の一覧、検査、コマンド。実物の読み込みと P2P の転送は持たない。",
+  "presetRules": [],
+  "templateRules": [],
+  "specRefs": ["spec/plan/2026-12-24-situation-asset-resolve.md", "spec/interface/files.md"],
+  "membership": [
+    {"pathPattern": "(^|/)src/(request|acquirer|adapter|resolver|lockfile|shortage|check|cli)/(?:.*/)?[^/]+$"},
+    {"pathPattern": "(^|/)src/clio\\.py$"},
+    {"pathPattern": "(^|/)examples/night_harbor/(?:.*/)?[^/]+$"},
+    {"pathPattern": "(^|/)tests/data/[^/]+$"},
+    {"pathPattern": "(^|/)tests/test_(request|acquirer|adapter|resolver|lockfile|clio_flow|shortage|check|cli)\\.py$"}
+  ]
+}

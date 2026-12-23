@@ -1,0 +1,9 @@
+{
+  "schema": "clio-sound-tag-rules-v1",
+  "rules": [
+    {"tag": "loop", "when": {"loop": true}},
+    {"tag": "oneshot", "when": {"loop": false}},
+    {"tag": "short", "when": {"max_seconds": 3}},
+    {"tag": "long", "when": {"min_seconds": 20}}
+  ]
+}

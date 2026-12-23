@@ -1,0 +1,13 @@
+{
+  "type": "snapshot",
+  "guid": "c1100000-0000-4000-8000-00000000000b",
+  "name": "NightQuiet",
+  "bank": "Harbor",
+  "values": [
+    {
+      "kind": "busVolume",
+      "bus": "Ambience",
+      "value": -3
+    }
+  ]
+}

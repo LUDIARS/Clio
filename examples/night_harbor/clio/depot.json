@@ -1,0 +1,426 @@
+{
+  "schema": "clio-depot-v1",
+  "items": [
+    {
+      "id": "audio:audio/ferry_horn.wav",
+      "kind": "sound.se",
+      "name": "ferry_horn",
+      "ref": {
+        "file": "audio/ferry_horn.wav"
+      },
+      "tags": [
+        {
+          "tag": "ferry",
+          "by": "source"
+        },
+        {
+          "tag": "horn",
+          "by": "source"
+        },
+        {
+          "tag": "oneshot",
+          "by": "source"
+        }
+      ],
+      "attributes": {
+        "loop": false,
+        "seconds": 3.0
+      },
+      "source": "audio",
+      "license": "owned",
+      "hash": "sha256:4082d06ed61ab4dc7342177f79c1518bbcfb5a15fa69ffbfff5a7cae4c845d44"
+    },
+    {
+      "id": "audio:audio/harbor_day_market.wav",
+      "kind": "sound.ambience",
+      "name": "harbor_day_market",
+      "ref": {
+        "file": "audio/harbor_day_market.wav"
+      },
+      "tags": [
+        {
+          "tag": "day",
+          "by": "source"
+        },
+        {
+          "tag": "harbor",
+          "by": "source"
+        },
+        {
+          "tag": "loop",
+          "by": "source"
+        },
+        {
+          "tag": "waves",
+          "by": "source"
+        }
+      ],
+      "attributes": {
+        "description": "昼の港。市場の人の声と波",
+        "loop": true,
+        "seconds": 24.0
+      },
+      "source": "audio",
+      "license": "owned",
+      "hash": "sha256:20bb533f1f08079a673674b65d177cf84b94d2b659b7283b4dbd79ee5e223c86"
+    },
+    {
+      "id": "audio:audio/harbor_night_waves.wav",
+      "kind": "sound.ambience",
+      "name": "harbor_night_waves",
+      "ref": {
+        "file": "audio/harbor_night_waves.wav"
+      },
+      "tags": [
+        {
+          "tag": "harbor",
+          "by": "source"
+        },
+        {
+          "tag": "loop",
+          "by": "source"
+        },
+        {
+          "tag": "night",
+          "by": "source"
+        },
+        {
+          "tag": "quiet",
+          "by": "source"
+        },
+        {
+          "tag": "waves",
+          "by": "source"
+        }
+      ],
+      "attributes": {
+        "description": "夜の港。岸壁に寄せる静かな波",
+        "loop": true,
+        "seconds": 24.0
+      },
+      "source": "audio",
+      "license": "owned",
+      "hash": "sha256:20bb533f1f08079a673674b65d177cf84b94d2b659b7283b4dbd79ee5e223c86"
+    },
+    {
+      "id": "audio:audio/harbor_night_waves_short.wav",
+      "kind": "sound.ambience",
+      "name": "harbor_night_waves_short",
+      "ref": {
+        "file": "audio/harbor_night_waves_short.wav"
+      },
+      "tags": [
+        {
+          "tag": "harbor",
+          "by": "source"
+        },
+        {
+          "tag": "loop",
+          "by": "source"
+        },
+        {
+          "tag": "night",
+          "by": "source"
+        },
+        {
+          "tag": "waves",
+          "by": "source"
+        }
+      ],
+      "attributes": {
+        "loop": true,
+        "seconds": 5.0
+      },
+      "source": "audio",
+      "license": "owned",
+      "hash": "sha256:9e672caeb4da43ecc9a367c6f46476c9a187557fcc4ffbe764ac1ed2f979548a"
+    },
+    {
+      "id": "audio:audio/rain_soft.wav",
+      "kind": "sound.ambience",
+      "name": "rain_soft",
+      "ref": {
+        "file": "audio/rain_soft.wav"
+      },
+      "tags": [
+        {
+          "tag": "loop",
+          "by": "source"
+        },
+        {
+          "tag": "rain",
+          "by": "source"
+        }
+      ],
+      "attributes": {
+        "loop": true,
+        "seconds": 20.0
+      },
+      "source": "audio",
+      "license": "owned",
+      "hash": "sha256:09b728b2ff7d6853940d564fa1c198f400e3f21b4aa72c9af91e3252d967e717"
+    },
+    {
+      "id": "audio:audio/rain_steady.wav",
+      "kind": "sound.ambience",
+      "name": "rain_steady",
+      "ref": {
+        "file": "audio/rain_steady.wav"
+      },
+      "tags": [
+        {
+          "tag": "loop",
+          "by": "source"
+        },
+        {
+          "tag": "rain",
+          "by": "source"
+        }
+      ],
+      "attributes": {
+        "loop": true,
+        "seconds": 20.0
+      },
+      "source": "audio",
+      "license": "owned",
+      "hash": "sha256:09b728b2ff7d6853940d564fa1c198f400e3f21b4aa72c9af91e3252d967e717"
+    },
+    {
+      "id": "look:look/day_warm.look",
+      "kind": "look.preset",
+      "name": "day_warm",
+      "ref": {
+        "file": "look/day_warm.look"
+      },
+      "tags": [
+        {
+          "tag": "day",
+          "by": "vlm"
+        },
+        {
+          "tag": "lively",
+          "by": "vlm"
+        },
+        {
+          "tag": "warm",
+          "by": "vlm"
+        }
+      ],
+      "attributes": {
+        "keys": [
+          "exposure",
+          "lut",
+          "tint"
+        ]
+      },
+      "source": "look",
+      "license": "owned",
+      "hash": "sha256:b4568ca86915434320dd56486fe619874a50a398d12e1c41fb91244e9388bf16"
+    },
+    {
+      "id": "look:look/night_teal.look",
+      "kind": "look.preset",
+      "name": "night_teal",
+      "ref": {
+        "file": "look/night_teal.look"
+      },
+      "tags": [
+        {
+          "tag": "cool",
+          "by": "vlm"
+        },
+        {
+          "tag": "night",
+          "by": "vlm"
+        },
+        {
+          "tag": "quiet",
+          "by": "vlm"
+        }
+      ],
+      "attributes": {
+        "keys": [
+          "exposure",
+          "lut",
+          "tint"
+        ]
+      },
+      "source": "look",
+      "license": "owned",
+      "hash": "sha256:6858f94647065093f52919fdba01639796c7b84d3972939be447b38c28f46231"
+    },
+    {
+      "id": "sonus:bus:Ambience",
+      "kind": "sound.bus",
+      "name": "Ambience",
+      "ref": {
+        "name": "bus:Ambience"
+      },
+      "tags": [],
+      "attributes": {
+        "guid": "c1100000-0000-4000-8000-000000000004"
+      },
+      "source": "sonus",
+      "license": "owned",
+      "hash": "sha256:d550554f4683fb0209a62860b9a83af1d6df3ae270eacc6df2f3478b67b60956"
+    },
+    {
+      "id": "sonus:bus:Master",
+      "kind": "sound.bus",
+      "name": "Master",
+      "ref": {
+        "name": "bus:Master"
+      },
+      "tags": [],
+      "attributes": {
+        "guid": "c1100000-0000-4000-8000-000000000003"
+      },
+      "source": "sonus",
+      "license": "owned",
+      "hash": "sha256:29fb7b5b49fea81c103104f0b733605ea892641bd1aa67166bfbb5bc78dcfa52"
+    },
+    {
+      "id": "sonus:event:Music/Harbor",
+      "kind": "sound.music_event",
+      "name": "Music/Harbor",
+      "ref": {
+        "name": "event:Music/Harbor"
+      },
+      "tags": [
+        {
+          "tag": "harbor",
+          "by": "source"
+        }
+      ],
+      "attributes": {
+        "guid": "c1100000-0000-4000-8000-000000000008"
+      },
+      "source": "sonus",
+      "license": "owned",
+      "hash": "sha256:924a5cd42da3237da033812b739fbb33bc232ff8a27b18d406ebaaa80a1d3da8"
+    },
+    {
+      "id": "sonus:event:SE/Gull",
+      "kind": "sound.sfx",
+      "name": "SE/Gull",
+      "ref": {
+        "name": "event:SE/Gull"
+      },
+      "tags": [
+        {
+          "tag": "day",
+          "by": "source"
+        },
+        {
+          "tag": "harbor",
+          "by": "source"
+        },
+        {
+          "tag": "oneshot",
+          "by": "source"
+        }
+      ],
+      "attributes": {
+        "description": "昼の港のカモメ",
+        "guid": "c1100000-0000-4000-8000-000000000007",
+        "loop": false,
+        "seconds": 1.5
+      },
+      "source": "sonus",
+      "license": "owned",
+      "hash": "sha256:d94ed89ffb332822202c87adf16733c0fea0044a94b1fbed154c66351feeab3a"
+    },
+    {
+      "id": "sonus:snapshot:NightQuiet",
+      "kind": "sound.snapshot",
+      "name": "NightQuiet",
+      "ref": {
+        "name": "snapshot:NightQuiet"
+      },
+      "tags": [
+        {
+          "tag": "night",
+          "by": "source"
+        },
+        {
+          "tag": "quiet",
+          "by": "source"
+        }
+      ],
+      "attributes": {
+        "guid": "c1100000-0000-4000-8000-00000000000b"
+      },
+      "source": "sonus",
+      "license": "owned",
+      "hash": "sha256:e621eacac2b2a8fa93a076e5f9c6109c086154fee5df4c8f0c294beeed496eaa"
+    },
+    {
+      "id": "sonus:state:Music/Harbor/harbor_bright",
+      "kind": "sound.music",
+      "name": "harbor_bright",
+      "ref": {
+        "name": "state:harbor_bright"
+      },
+      "tags": [
+        {
+          "tag": "day",
+          "by": "source"
+        },
+        {
+          "tag": "harbor",
+          "by": "source"
+        },
+        {
+          "tag": "lively",
+          "by": "source"
+        },
+        {
+          "tag": "loop",
+          "by": "source"
+        }
+      ],
+      "attributes": {
+        "description": "昼の港",
+        "event": "Music/Harbor",
+        "loop": true
+      },
+      "source": "sonus",
+      "license": "owned",
+      "hash": "sha256:5e83b7e9669098c8ff3742ba86d0219361db451e7919f1905cc3dd133d1af3de"
+    },
+    {
+      "id": "sonus:state:Music/Harbor/harbor_calm",
+      "kind": "sound.music",
+      "name": "harbor_calm",
+      "ref": {
+        "name": "state:harbor_calm"
+      },
+      "tags": [
+        {
+          "tag": "harbor",
+          "by": "source"
+        },
+        {
+          "tag": "loop",
+          "by": "source"
+        },
+        {
+          "tag": "night",
+          "by": "source"
+        },
+        {
+          "tag": "quiet",
+          "by": "source"
+        }
+      ],
+      "attributes": {
+        "description": "夜の港。静か",
+        "event": "Music/Harbor",
+        "loop": true
+      },
+      "source": "sonus",
+      "license": "owned",
+      "hash": "sha256:5a72861fbc12c37a557b111971e98a764900dd9744200ad72b869ef8c3bf80c1"
+    }
+  ]
+}

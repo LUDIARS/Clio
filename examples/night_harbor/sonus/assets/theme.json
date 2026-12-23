@@ -1,0 +1,7 @@
+{
+  "type": "asset",
+  "guid": "c1100000-0000-4000-8000-000000000006",
+  "name": "wav/theme",
+  "file": "audio/theme.wav",
+  "loadForm": "stream"
+}

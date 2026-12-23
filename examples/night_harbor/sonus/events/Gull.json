@@ -1,0 +1,17 @@
+{
+  "type": "event",
+  "guid": "c1100000-0000-4000-8000-000000000007",
+  "name": "SE/Gull",
+  "bank": "Harbor",
+  "bus": "Master",
+  "notes": "昼の港のカモメ",
+  "tracks": [
+    {
+      "clips": [
+        {
+          "asset": "wav/gull"
+        }
+      ]
+    }
+  ]
+}
