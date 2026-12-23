@@ -1,0 +1,58 @@
+{
+  "schema": "clio-project-v1",
+  "assets": "assets",
+  "depot": "clio/depot.json",
+  "vocabulary": "clio/vocabulary.json",
+  "requests": "situation/situations/assets",
+  "situations": "situation/situations",
+  "lock": "situation/assets.lock.json",
+  "licenses": [
+    "owned",
+    "cc0"
+  ],
+  "kinds": {
+    "sound.se": {
+      "maker": "sound_synthesis"
+    }
+  },
+  "sources": [
+    {
+      "id": "audio",
+      "type": "folder",
+      "path": "assets/audio",
+      "license": "owned",
+      "include": [
+        "*.wav"
+      ],
+      "kind": "sound.ambience",
+      "kinds": [
+        {
+          "match": {
+            "name": "*_horn"
+          },
+          "kind": "sound.se"
+        }
+      ]
+    },
+    {
+      "id": "look",
+      "type": "look",
+      "path": "assets/look",
+      "license": "owned"
+    },
+    {
+      "id": "sonus",
+      "type": "sonus",
+      "path": "sonus",
+      "license": "owned",
+      "kinds": [
+        {
+          "match": {
+            "bus": "Ambience"
+          },
+          "kind": "sound.ambience"
+        }
+      ]
+    }
+  ]
+}

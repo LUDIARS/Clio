@@ -1,0 +1,10 @@
+{
+  "type": "playlist",
+  "guid": "c1100000-0000-4000-8000-00000000000a",
+  "name": "PL/Harbor",
+  "entries": [
+    {
+      "segment": "Seg/Harbor"
+    }
+  ]
+}

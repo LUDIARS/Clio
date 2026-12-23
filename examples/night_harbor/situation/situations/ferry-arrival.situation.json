@@ -1,0 +1,25 @@
+{
+  "schema": "ergo-situation-v1",
+  "id": "ferry-arrival",
+  "layer": "event",
+  "priority": 10,
+  "describe": {
+    "summary": "夕方の連絡船が岸に着く",
+    "tags": [
+      "ferry"
+    ]
+  },
+  "when": {
+    "fact": "event.ferry",
+    "op": "eq",
+    "value": true
+  },
+  "needs": [
+    {
+      "id": "horn",
+      "asset": "asset:ferry/horn",
+      "kind": "sound.se"
+    }
+  ],
+  "channels": {}
+}

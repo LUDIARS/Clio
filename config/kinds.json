@@ -1,0 +1,15 @@
+{
+  "schema": "clio-kinds-v1",
+  "kinds": {
+    "look.preset": {"maker": "look_tuning"},
+    "look.lut": {"maker": "human"},
+    "sound.ambience": {"maker": "sound_synthesis"},
+    "sound.music": {"maker": "human"},
+    "sound.sfx": {"maker": "sound_synthesis"},
+    "sound.snapshot": {"maker": "human"},
+    "sound.bus": {"maker": "human"},
+    "sound.music_event": {"maker": "human"},
+    "image.backdrop": {"maker": "art_production"},
+    "vfx.effect": {"maker": "art_production"}
+  }
+}

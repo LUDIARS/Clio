@@ -1,0 +1,227 @@
+{
+  "schema": "ergo-situation-assets-lock-v1",
+  "clio": {
+    "depot": "sha256:881ff2785d2e49b1d7bf522489a8aa2cc3751f921148dc1bd73ea210abe83c8c",
+    "vocabulary": "example-1",
+    "threshold": 20
+  },
+  "entries": [
+    {
+      "asset": "asset:ferry/horn",
+      "kind": "sound.se",
+      "state": "resolved",
+      "file": "audio/ferry_horn.wav",
+      "tags": [
+        "ferry"
+      ],
+      "by": "human"
+    },
+    {
+      "asset": "asset:harbor-night/ambience",
+      "kind": "sound.ambience",
+      "state": "resolved",
+      "file": "audio/harbor_night_waves.wav",
+      "tags": [
+        "harbor",
+        "loop",
+        "night",
+        "quiet",
+        "waves"
+      ],
+      "by": "auto",
+      "clio": {
+        "item": "audio:audio/harbor_night_waves.wav",
+        "score": {
+          "total": 34,
+          "tags": [
+            {
+              "tag": "quiet",
+              "points": 10,
+              "from": "request"
+            },
+            {
+              "tag": "night",
+              "points": 10,
+              "from": "request"
+            },
+            {
+              "tag": "waves",
+              "points": 10,
+              "from": "request"
+            }
+          ],
+          "name": {
+            "match": "part",
+            "parts": [
+              "harbor",
+              "night"
+            ],
+            "points": 4
+          }
+        }
+      }
+    },
+    {
+      "asset": "asset:harbor-night/crane",
+      "kind": "sound.sfx",
+      "state": "missing"
+    },
+    {
+      "asset": "asset:harbor-night/look",
+      "kind": "look.preset",
+      "state": "resolved",
+      "file": "look/night_teal.look",
+      "tags": [
+        "cool",
+        "night",
+        "quiet"
+      ],
+      "by": "auto",
+      "clio": {
+        "item": "look:look/night_teal.look",
+        "score": {
+          "total": 22,
+          "tags": [
+            {
+              "tag": "cool",
+              "points": 10,
+              "from": "request"
+            },
+            {
+              "tag": "quiet",
+              "points": 10,
+              "from": "request"
+            }
+          ],
+          "name": {
+            "match": "part",
+            "parts": [
+              "night"
+            ],
+            "points": 2
+          }
+        }
+      }
+    },
+    {
+      "asset": "asset:harbor-night/mix",
+      "kind": "sound.snapshot",
+      "state": "resolved",
+      "name": "snapshot:NightQuiet",
+      "tags": [
+        "night",
+        "quiet"
+      ],
+      "by": "auto",
+      "clio": {
+        "item": "sonus:snapshot:NightQuiet",
+        "score": {
+          "total": 22,
+          "tags": [
+            {
+              "tag": "night",
+              "points": 10,
+              "from": "request"
+            },
+            {
+              "tag": "quiet",
+              "points": 10,
+              "from": "situation:harbor-night"
+            }
+          ],
+          "name": {
+            "match": "part",
+            "parts": [
+              "night"
+            ],
+            "points": 2
+          }
+        }
+      }
+    },
+    {
+      "asset": "asset:harbor-night/music",
+      "kind": "sound.music",
+      "state": "resolved",
+      "name": "state:harbor_calm",
+      "tags": [
+        "harbor",
+        "loop",
+        "night",
+        "quiet"
+      ],
+      "by": "auto",
+      "clio": {
+        "item": "sonus:state:Music/Harbor/harbor_calm",
+        "score": {
+          "total": 32,
+          "tags": [
+            {
+              "tag": "quiet",
+              "points": 10,
+              "from": "request"
+            },
+            {
+              "tag": "harbor",
+              "points": 10,
+              "from": "request"
+            },
+            {
+              "tag": "night",
+              "points": 10,
+              "from": "situation:harbor-night"
+            }
+          ],
+          "name": {
+            "match": "part",
+            "parts": [
+              "harbor"
+            ],
+            "points": 2
+          }
+        }
+      }
+    },
+    {
+      "asset": "asset:rain/loop",
+      "kind": "sound.ambience",
+      "state": "ambiguous",
+      "clio": {
+        "why": "below_threshold",
+        "candidate_count": 2,
+        "candidates": [
+          {
+            "item": "audio:audio/rain_soft.wav",
+            "file": "audio/rain_soft.wav",
+            "score": {
+              "total": 2,
+              "tags": [],
+              "name": {
+                "match": "part",
+                "parts": [
+                  "rain"
+                ],
+                "points": 2
+              }
+            }
+          },
+          {
+            "item": "audio:audio/rain_steady.wav",
+            "file": "audio/rain_steady.wav",
+            "score": {
+              "total": 2,
+              "tags": [],
+              "name": {
+                "match": "part",
+                "parts": [
+                  "rain"
+                ],
+                "points": 2
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

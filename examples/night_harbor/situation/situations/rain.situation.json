@@ -1,0 +1,25 @@
+{
+  "schema": "ergo-situation-v1",
+  "id": "rain",
+  "layer": "weather",
+  "priority": 10,
+  "describe": {
+    "summary": "降り続く雨",
+    "tags": [
+      "rain"
+    ]
+  },
+  "when": {
+    "fact": "weather.kind",
+    "op": "eq",
+    "value": "rain"
+  },
+  "needs": [
+    {
+      "id": "loop",
+      "asset": "asset:rain/loop",
+      "kind": "sound.ambience"
+    }
+  ],
+  "channels": {}
+}

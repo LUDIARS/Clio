@@ -1,0 +1,14 @@
+{
+  "name": "asset-depot",
+  "description": "【AI 案・人の承認前】手元の実物の台帳。出どころからの取り込み、語彙とタグ、プロジェクトの設定と種別、共通の土台 (JSON・パス・文字)。どれを選ぶかは決めない。",
+  "presetRules": [],
+  "templateRules": [],
+  "specRefs": ["spec/plan/2026-12-24-situation-asset-resolve.md", "spec/interface/files.md"],
+  "membership": [
+    {"pathPattern": "(^|/)src/(common|project|depot|metadata|importer)/(?:.*/)?[^/]+$"},
+    {"pathPattern": "(^|/)src/__init__\\.py$"},
+    {"pathPattern": "(^|/)config/(kinds\\.json|metadata/[^/]+)$"},
+    {"pathPattern": "(^|/)tests/test_(paths|json_io|project|depot|metadata|wav_info|folder_importer|look_importer|sonus_importer)\\.py$"},
+    {"pathPattern": "(^|/)tests/(__init__|helpers|wav_maker)\\.py$"}
+  ]
+}

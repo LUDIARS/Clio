@@ -1,0 +1,48 @@
+{
+  "schema": "ergo-situation-v1",
+  "id": "harbor-night",
+  "layer": "place",
+  "priority": 10,
+  "describe": {
+    "summary": "夜の港。人は 1 人、静か",
+    "tags": [
+      "outdoor",
+      "harbor",
+      "night",
+      "quiet"
+    ]
+  },
+  "when": {
+    "fact": "area.name",
+    "op": "eq",
+    "value": "harbor"
+  },
+  "needs": [
+    {
+      "id": "amb",
+      "asset": "asset:harbor-night/ambience",
+      "kind": "sound.ambience"
+    },
+    {
+      "id": "music",
+      "asset": "asset:harbor-night/music",
+      "kind": "sound.music"
+    },
+    {
+      "id": "look",
+      "asset": "asset:harbor-night/look",
+      "kind": "look.preset"
+    },
+    {
+      "id": "mix",
+      "asset": "asset:harbor-night/mix",
+      "kind": "sound.snapshot"
+    },
+    {
+      "id": "crane",
+      "asset": "asset:harbor-night/crane",
+      "kind": "sound.sfx"
+    }
+  ],
+  "channels": {}
+}

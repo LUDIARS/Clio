@@ -1,0 +1,17 @@
+{
+  "schema": "clio-asset-request-v1",
+  "id": "harbor-night/mix",
+  "kind": "sound.snapshot",
+  "intent": "夜は環境音を少し下げる",
+  "tags": {
+    "must": [],
+    "want": [
+      "night"
+    ]
+  },
+  "bind": {
+    "channel": "sound",
+    "key": "snapshot"
+  },
+  "origin": "human"
+}

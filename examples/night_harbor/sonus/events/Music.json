@@ -1,0 +1,28 @@
+{
+  "type": "event",
+  "guid": "c1100000-0000-4000-8000-000000000008",
+  "name": "Music/Harbor",
+  "bank": "Harbor",
+  "music": {
+    "initialState": "harbor_calm",
+    "states": [
+      {
+        "name": "harbor_calm",
+        "playlist": "PL/Harbor",
+        "notes": "夜の港。静か"
+      },
+      {
+        "name": "harbor_bright",
+        "playlist": "PL/Harbor",
+        "notes": "昼の港"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "*",
+        "to": "*",
+        "timing": "nextBar"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "clio-asset-request-v1",
+  "id": "ferry/horn",
+  "kind": "sound.se",
+  "intent": "連絡船の汽笛",
+  "tags": {
+    "must": [
+      "ferry"
+    ],
+    "want": [
+      "horn"
+    ]
+  },
+  "bind": {
+    "channel": "sound",
+    "key": "event"
+  },
+  "origin": "human"
+}

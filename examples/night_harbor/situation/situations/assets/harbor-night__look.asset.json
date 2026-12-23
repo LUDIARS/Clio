@@ -1,0 +1,23 @@
+{
+  "schema": "clio-asset-request-v1",
+  "id": "harbor-night/look",
+  "kind": "look.preset",
+  "intent": "暗く、青緑に寄せた夜の色",
+  "tags": {
+    "must": [
+      "night"
+    ],
+    "want": [
+      "cool",
+      "quiet"
+    ]
+  },
+  "bind": {
+    "channel": "look",
+    "key": "look.preset"
+  },
+  "evidence": [
+    "shots/001840.png"
+  ],
+  "origin": "human"
+}

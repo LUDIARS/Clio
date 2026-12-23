@@ -2,7 +2,7 @@
 
 ## 1. 概要
 
-Clioはリソースを抽象化し、個人の嗜好に基づいたオブジェクトをリザーブされた環境から自動取得するモジュールです。
+Clioはリソースを抽象化し、嗜好 (ゲームの場面が欲しがるもの) に合うオブジェクトを、手元の実物から選ぶモジュールです。
 
 ### 名前の由来
 
@@ -34,183 +34,117 @@ Clio（クレイオ）— 記憶と記録を司るミューズに由来し、リ
 
 ## 3. コンポーネント詳細
 
+ゲームの場面 (シチュエーション) が欲しがる**抽象アセット**を、手元の実物に結び付けて**対応表**に固定する。
+動くのは開発のときだけで、ゲームは対応表を読むだけ。決めたことと理由は
+[`spec/plan/2026-12-24-situation-asset-resolve.md`](spec/plan/2026-12-24-situation-asset-resolve.md)、
+ファイルの形は [`spec/interface/files.md`](spec/interface/files.md) にある。
+
 ### 3.1 Depot（共用デポ）
 
-リソースの設定・定義を一元管理する共用ストアです。
+使ってよいかもしれない実物の台帳。
 
-- **役割**: 利用可能なリソースの登録・参照・更新
-- **データ構造**: リソースID、リソース種別、設定パラメータ、利用可否状態
-- **管理場所**: `config/depot/`
-
-```yaml
-# config/depot/resources.yaml（例）
-resources:
-  - id: "res-001"
-    type: "game"
-    name: "リソース名"
-    available: true
-    reserve_pool: "default"
-    parameters:
-      region: "jp"
-      tier: "standard"
-```
+- **役割**: 実物の登録・参照・更新
+- **項目**: `{id, kind, name, ref, tags, attributes, source, license, hash}`。`ref` はファイルか、プロジェクトの中の名前
+- **入れ方**: 取り込みの口 (`src/importer/`)。素材フォルダ、Sonus のプロジェクト、絵のプリセット。出どころごとに 1 部品
+- **置き場所**: `src/depot/`。台帳のファイルはゲームのリポに置く
 
 ### 3.2 Acquirer（取得レンジ）
 
-ゲーム等のオブジェクトを取得する際のレンジ（範囲・条件）を管理します。
+候補にしてよい実物の範囲を決める。ここで落ちたものには点を付けない。
 
-- **役割**: 取得対象の検索範囲の定義、フィルタリングルールの適用
-- **データ構造**: レンジ定義（範囲、優先度、フィルタ条件）
-- **管理場所**: `config/acquirer/`
-
-```yaml
-# config/acquirer/ranges.yaml（例）
-ranges:
-  - name: "default"
-    scope: "all"
-    priority: 1
-    filters:
-      - field: "type"
-        operator: "eq"
-        value: "game"
-      - field: "available"
-        operator: "eq"
-        value: true
-    limits:
-      max_results: 50
-      timeout_ms: 5000
-```
+- **条件**: 種別が同じ、必ず要るタグが全部ある、制約 (ループ・長さ) を満たす、使ってよい権利
+- **分からないものは満たさない**
+- **置き場所**: `src/acquirer/`
 
 ### 3.3 Metadata Store（メタデータ管理）
 
-各リソースに紐づくメタデータを管理します。
-
-- **役割**: リソースのタグ、カテゴリ、属性情報の保持・検索
-- **データ構造**: メタデータスキーマに基づくキー・バリュー形式
-- **管理場所**: `config/metadata/`
-
-```yaml
-# config/metadata/schema.yaml（例）
-schema:
-  fields:
-    - name: "tags"
-      type: "array"
-      description: "リソースに付与するタグ"
-    - name: "category"
-      type: "string"
-      description: "リソースのカテゴリ"
-    - name: "rating"
-      type: "number"
-      description: "リソースの評価値"
-    - name: "attributes"
-      type: "object"
-      description: "リソース固有の属性"
-```
+- **語彙**: 使ってよいタグの一覧。無いタグは採らない
+- **タグ**: 誰が付けたか (`source`・`vlm`・`human`) を残す。人が付けたタグは自動で書き換えない
+- **文字からのタグ付け**: 音は、名前・説明・長さ・ループかどうかから規則で付ける
+- **置き場所**: `src/metadata/`、既定の規則は `config/metadata/`
 
 ### 3.4 Resolver（リソース解決）
 
-嗜好データとリソース定義を突合し、最適なオブジェクトを選定するコアロジックです。
-
-- **役割**: 嗜好スコアリング、リソースランキング、取得候補の決定
-- **配置場所**: `src/resolver/`
+- **採点**: 欲しいタグ 1 つにつき +10、名前の完全一致 +5、名前の一部 +2。内訳を対応表に残す
+- **状態**: `resolved` (単独で首位、閾値以上)、`ambiguous` (人が選ぶ)、`missing` (候補なし)
+- **置き場所**: `src/resolver/`。対応表の読み書きは `src/lockfile/`、`missing` の一覧は `src/shortage/`
 
 ### 3.5 Preference Adapter（嗜好連携）
 
-外部の嗜好モジュールとの接続を担うアダプタです。
+嗜好は、場面の要求のこと。口は「欲しいタグ」を返すだけで、点は Resolver だけが付ける。
 
-- **役割**: 外部嗜好データの取得・変換・キャッシュ
-- **配置場所**: `src/adapter/`
-- **インターフェース**: プラグイン方式で嗜好モジュールを差し替え可能
+- **実装**: 抽象アセット自身の `want`、場面の `describe` と `needs`
+- **ゲームごとの好み**: 同じ口の部品を足す
+- **置き場所**: `src/adapter/`
 
 ## 4. ディレクトリ構成
 
 ```
 Clio/
-├── DESIGN.md              # 本設計書
+├── DESIGN.md
 ├── README.md
-├── LICENSE
-├── config/
-│   ├── depot/             # 共用デポ（リソース設定）
-│   │   └── resources.yaml
-│   ├── acquirer/          # 取得レンジ定義
-│   │   └── ranges.yaml
-│   └── metadata/          # メタデータスキーマ・データ
-│       └── schema.yaml
+├── config/                # Clio が持つ既定値
+│   ├── kinds.json         # 種別と、不足したときの作り手
+│   └── metadata/
+│       └── sound_tag_rules.json
+├── examples/night_harbor/ # 架空の「夜の港」
+├── spec/                  # 設計、ファイルの形、ドメイン
 ├── src/
-│   ├── depot/             # Depot モジュール実装
-│   │   ├── __init__.py
-│   │   └── store.py
-│   ├── acquirer/          # Acquirer モジュール実装
-│   │   ├── __init__.py
-│   │   └── range.py
-│   ├── metadata/          # Metadata Store 実装
-│   │   ├── __init__.py
-│   │   └── store.py
-│   ├── resolver/          # Resolver 実装
-│   │   ├── __init__.py
-│   │   └── engine.py
-│   ├── adapter/           # Preference Adapter 実装
-│   │   ├── __init__.py
-│   │   └── base.py
-│   └── clio.py            # Clio メインエントリポイント
+│   ├── clio.py            # 入口
+│   ├── cli/               # コマンド
+│   ├── common/            # JSON、パス、文字、誤り
+│   ├── project/           # プロジェクトのファイル、種別
+│   ├── depot/
+│   ├── metadata/
+│   ├── importer/
+│   ├── request/           # 抽象アセット
+│   ├── acquirer/
+│   ├── adapter/
+│   ├── resolver/
+│   ├── lockfile/          # 対応表
+│   ├── shortage/          # 不足の一覧
+│   └── check/             # 検査
 └── tests/
-    ├── test_depot.py
-    ├── test_acquirer.py
-    ├── test_metadata.py
-    ├── test_resolver.py
-    └── test_adapter.py
 ```
 
 ## 5. データフロー
 
 ```
-1. 外部嗜好モジュール → Preference Adapter → 嗜好データ取得
-2. Depot → 利用可能リソース一覧を取得
-3. Acquirer → 取得レンジ条件でフィルタリング
-4. Metadata Store → 候補リソースのメタデータ付与
-5. Resolver → 嗜好データ × メタデータ でスコアリング・ランキング
-6. リザーブ環境 → 上位候補を自動取得
+1. 取り込みの口 → 実物の下書き → 文字からのタグ付け → Depot
+2. 画面を見るモデルと人のタグ → Metadata → Depot
+3. 抽象アセット + 場面の定義 → Preference Adapter → 欲しいタグ
+4. Depot → Acquirer → 範囲に入る実物
+5. Resolver → 採点 → 3 つの状態
+6. 対応表 (人と AI が決めた行はそのまま) → ゲームが読む
+7. missing の行 → 不足の一覧
 ```
 
 ## 6. 外部インターフェース
 
-### 6.1 嗜好モジュール連携
+### 6.1 嗜好の口
 
 ```python
-class PreferenceAdapter:
-    """外部嗜好モジュールとの連携インターフェース"""
-
-    def fetch_preferences(self, user_id: str) -> dict:
-        """ユーザーの嗜好データを取得する"""
-        ...
-
-    def score(self, resource_metadata: dict, preferences: dict) -> float:
-        """リソースと嗜好の適合スコアを算出する"""
-        ...
+class PreferenceAdapter(Protocol):
+    def wanted_tags(self, request: AssetRequest) -> Iterable[WantedTag]:
+        """この抽象アセットに欲しいタグと、それを欲しがっているもの"""
 ```
 
 ### 6.2 Clio メインAPI
 
 ```python
 class Clio:
-    """リソース自動取得のメインインターフェース"""
-
-    def resolve(self, user_id: str) -> list[Resource]:
-        """嗜好に基づきリソース候補を解決する"""
-        ...
-
-    def acquire(self, user_id: str, limit: int = 10) -> list[Resource]:
-        """リソースを自動取得する"""
-        ...
-
-    def list_resources(self, filters: dict = None) -> list[Resource]:
-        """Depotのリソース一覧を取得する"""
-        ...
+    def __init__(self, project_file: Path, adapters: Iterable[PreferenceAdapter] = ()): ...
+    def import_assets(self, only: str | None = None): ...  # 出どころ → 台帳
+    def tag(self, batch_file: Path): ...                   # 届いたタグ → 台帳
+    def resolve(self) -> Resolution: ...                   # 対応表を作る (書かない)
+    def write_lock(self, resolution: Resolution) -> bool: ...
+    def shortages(self, audience: str) -> bytes: ...
+    def check(self) -> list[Finding]: ...
 ```
 
 ## 7. 設計方針
 
 - **疎結合**: 各コンポーネントは独立して差し替え・テスト可能
-- **設定駆動**: リソース定義やレンジはYAML設定ファイルで管理し、コード変更なしで調整可能
+- **設定駆動**: 出どころ・権利・閾値・種別はJSONの設定ファイルで管理し、コード変更なしで調整可能
 - **プラグイン方式**: 嗜好モジュールはアダプタ経由で接続し、異なる嗜好データソースに対応
 - **段階的実装**: Depot → Metadata → Acquirer → Adapter → Resolver の順で実装

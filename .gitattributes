@@ -1,0 +1,3 @@
+# The hashes in the example are of these exact bytes: no line ending may be changed.
+examples/** -text
+*.wav binary

@@ -1,0 +1,22 @@
+{
+  "schema": "clio-asset-request-v1",
+  "id": "rain/loop",
+  "kind": "sound.ambience",
+  "intent": "やまない雨",
+  "tags": {
+    "must": [
+      "rain"
+    ],
+    "want": [
+      "quiet"
+    ]
+  },
+  "constraints": {
+    "loop": true
+  },
+  "bind": {
+    "channel": "sound",
+    "key": "ambience.weather"
+  },
+  "origin": "human"
+}
